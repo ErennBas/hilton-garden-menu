@@ -1,0 +1,10 @@
+{
+  "description": "Displays a mobile-friendly bilingual menu PDF for Hilton Garden Hotel's restaurant, allowing users to easily switch between English and Turkish versions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
