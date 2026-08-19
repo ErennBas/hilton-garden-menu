@@ -25,10 +25,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.pdf-frame {
-  border: none;
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 24px;
+}
+
+.pdf-page {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  background: #fff;
 }
 
 /* Hide scrollbar on body when PDF is open */

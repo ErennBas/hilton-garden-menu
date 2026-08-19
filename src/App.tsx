@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
+
+const PdfViewer = lazy(() => import("./PdfViewer"));
 
 type Lang = "en" | "tr";
 
 const PDF_URLS: Record<Lang, string> = {
-  en: "/menu-en.pdf",
-  tr: "/menu-tr.pdf",
+  en: "/menu-en.pdf?v=2",
+  tr: "/menu-tr.pdf?v=2",
 };
 
 const LABELS = {
@@ -226,57 +228,28 @@ function PDFView({ lang, onBack }: { lang: Lang; onBack: () => void }) {
         </a>
       </div>
 
-      {/* PDF Viewer */}
       <div className="flex-1 overflow-hidden">
-        <object
-          data={url}
-          type="application/pdf"
-          className="pdf-frame"
-          aria-label={lang === "en" ? "English menu PDF" : "Türkçe menü PDF"}
-        >
-          {/* Fallback for browsers that can't display PDFs inline */}
-          <div
-            className="flex flex-col items-center justify-center h-full gap-6 px-6 text-center"
-            style={{ background: "var(--color-cream)" }}
-          >
+        <Suspense
+          fallback={
             <div
-              className="w-16 h-16 rounded-full flex items-center justify-center"
-              style={{ background: "var(--color-cream-dark)" }}
-            >
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path
-                  d="M8 4h8l6 6v14a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z"
-                  stroke="var(--color-bark-light)"
-                  strokeWidth="1.5"
-                  fill="none"
-                />
-                <path
-                  d="M16 4v6h6"
-                  stroke="var(--color-bark-light)"
-                  strokeWidth="1.5"
-                />
-              </svg>
-            </div>
-            <p
-              className="text-sm font-light"
-              style={{ color: "var(--color-bark-light)", fontFamily: "var(--font-body)" }}
-            >
-              {labels.fallback}
-            </p>
-            <a
-              href={url}
-              download
-              className="px-6 py-3 rounded text-sm font-medium transition-opacity hover:opacity-80"
+              className="flex items-center justify-center h-full text-sm font-light"
               style={{
-                background: "var(--color-bark)",
-                color: "var(--color-cream)",
+                background: "var(--color-cream)",
+                color: "var(--color-bark-light)",
                 fontFamily: "var(--font-body)",
               }}
             >
-              {labels.download}
-            </a>
-          </div>
-        </object>
+              {labels.loading}
+            </div>
+          }
+        >
+          <PdfViewer
+            url={url}
+            loadingLabel={labels.loading}
+            fallbackLabel={labels.fallback}
+            downloadLabel={labels.download}
+          />
+        </Suspense>
       </div>
     </div>
   );
