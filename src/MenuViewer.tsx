@@ -38,8 +38,8 @@ export default function MenuViewer({
                 download
                 className="px-6 py-3 rounded text-sm font-medium"
                 style={{
-                  background: "var(--color-bark)",
-                  color: "var(--color-cream)",
+                  background: "var(--color-accent)",
+                  color: "var(--color-charcoal)",
                   fontFamily: "var(--font-body)",
                 }}
               >

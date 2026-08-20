@@ -74,7 +74,7 @@ function LangSelector({ onSelect }: { onSelect: (l: Lang) => void }) {
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235c4a32' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2371cbe5' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}
       />
 
@@ -83,7 +83,7 @@ function LangSelector({ onSelect }: { onSelect: (l: Lang) => void }) {
         <div className="mb-2">
           <p
             className="uppercase tracking-[0.25em] text-xs font-medium mb-3"
-            style={{ color: "var(--color-gold)", fontFamily: "var(--font-body)" }}
+            style={{ color: "var(--color-bark)", fontFamily: "var(--font-body)" }}
           >
             Hilton Garden Inn
           </p>
@@ -95,7 +95,7 @@ function LangSelector({ onSelect }: { onSelect: (l: Lang) => void }) {
           </h1>
           <div
             className="mx-auto mt-4 mb-6 h-px w-16"
-            style={{ background: "var(--color-gold)" }}
+            style={{ background: "var(--color-accent)" }}
           />
         </div>
 
@@ -106,7 +106,7 @@ function LangSelector({ onSelect }: { onSelect: (l: Lang) => void }) {
             style={{ color: "var(--color-bark-light)", fontFamily: "var(--font-body)" }}
           >
             Please select your language
-            <span className="block text-sm mt-0.5" style={{ color: "var(--color-gold)" }}>
+            <span className="block text-sm mt-0.5" style={{ color: "var(--color-bark)" }}>
               · Lütfen dilinizi seçin ·
             </span>
           </p>
@@ -130,7 +130,7 @@ function LangSelector({ onSelect }: { onSelect: (l: Lang) => void }) {
       {/* Bottom ornament */}
       <div
         className="absolute bottom-8 left-0 right-0 flex justify-center"
-        style={{ color: "var(--color-cream-dark)" }}
+        style={{ color: "var(--color-accent-pressed)" }}
       >
         <svg width="80" height="12" viewBox="0 0 80 12" fill="none">
           <line x1="0" y1="6" x2="34" y2="6" stroke="currentColor" strokeWidth="1" />
@@ -163,11 +163,11 @@ function LangButton({
       onTouchEnd={() => setPressed(false)}
       className="w-full py-5 px-6 rounded-lg flex items-center justify-between transition-all duration-200 active:scale-[0.98]"
       style={{
-        background: pressed ? "var(--color-bark)" : "var(--color-bark-light)",
-        color: "var(--color-cream)",
+        background: pressed ? "var(--color-accent-pressed)" : "var(--color-accent)",
+        color: "var(--color-charcoal)",
         boxShadow: pressed
-          ? "0 1px 4px rgba(92,74,50,0.15)"
-          : "0 2px 12px rgba(92,74,50,0.18)",
+          ? "0 1px 4px rgba(14,58,74,0.18)"
+          : "0 4px 16px rgba(113,203,229,0.45)",
         transform: pressed ? "scale(0.98)" : "scale(1)",
       }}
     >
@@ -194,14 +194,14 @@ function PDFView({ lang, onBack }: { lang: Lang; onBack: () => void }) {
       <div
         className="flex items-center justify-between px-4 py-3 shrink-0"
         style={{
-          background: "var(--color-bark)",
-          color: "var(--color-cream)",
+          background: "var(--color-accent)",
+          color: "var(--color-charcoal)",
         }}
       >
         <button
           onClick={onBack}
           className="flex items-center gap-1.5 text-sm font-light transition-opacity hover:opacity-70 active:opacity-50"
-          style={{ fontFamily: "var(--font-body)", color: "var(--color-cream)" }}
+          style={{ fontFamily: "var(--font-body)", color: "var(--color-charcoal)" }}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path
@@ -217,7 +217,7 @@ function PDFView({ lang, onBack }: { lang: Lang; onBack: () => void }) {
 
         <p
           className="text-sm tracking-widest uppercase"
-          style={{ fontFamily: "var(--font-body)", color: "var(--color-gold)" }}
+          style={{ fontFamily: "var(--font-body)", color: "var(--color-bark)" }}
         >
           Menu
         </p>
@@ -226,7 +226,7 @@ function PDFView({ lang, onBack }: { lang: Lang; onBack: () => void }) {
           href={url}
           download
           className="text-xs font-light underline underline-offset-2 opacity-70 hover:opacity-100 transition-opacity"
-          style={{ fontFamily: "var(--font-body)", color: "var(--color-cream)" }}
+          style={{ fontFamily: "var(--font-body)", color: "var(--color-charcoal)" }}
         >
           {labels.download}
         </a>

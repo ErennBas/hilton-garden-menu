@@ -5,12 +5,13 @@
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Outfit', system-ui, sans-serif;
 
-  --color-cream: #f5f0e8;
-  --color-cream-dark: #ede6d6;
-  --color-bark: #5c4a32;
-  --color-bark-light: #8a6f4e;
-  --color-gold: #b89a5a;
-  --color-charcoal: #2c2418;
+  --color-cream: #d7f3fa;
+  --color-cream-dark: #bfeaf5;
+  --color-bark: #0e3a4a;
+  --color-bark-light: #1a5a70;
+  --color-accent: #71cbe5;
+  --color-accent-pressed: #4eb6d4;
+  --color-charcoal: #0b202c;
 }
 
 html, body, #root {
